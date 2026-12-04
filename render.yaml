@@ -9,11 +9,7 @@ services:
     envVars:
       - key: RECIPIENT_EMAILS
         value: huy.nguyenquang@thedeweyschool.edu.vn,trungoetze@gmail.com
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "465"
-      - key: SMTP_USER
+      - key: SENDER_EMAIL
         value: trungoetze@gmail.com
-      - key: SMTP_PASS
+      - key: BREVO_API_KEY
         sync: false

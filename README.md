@@ -4,31 +4,20 @@
 - `huy.nguyenquang@thedeweyschool.edu.vn`
 - `trungoetze@gmail.com`
 
+> **Lưu ý quan trọng về Render Free:** Gói miễn phí của Render chặn chiều ra ở các cổng SMTP (`25`, `465`, `587`), vì vậy dùng Gmail SMTP trên gói Free sẽ bị `Connection timeout`. Ứng dụng đã tích hợp sẵn **Brevo HTTP API** (gửi qua HTTPS cổng `443`, miễn phí 300 email/ngày, không cần mua tên miền riêng).
+
 ---
 
-## Đưa lên GitHub & Deploy lên Render (chỉ 3 bước)
+## Cấu hình gửi email trên Render bằng Brevo (2 phút)
 
-### Bước 1: Tạo repo trống trên GitHub và đẩy mã nguồn lên
-Tạo một repository mới trên [https://github.com/new](https://github.com/new) (ví dụ `tofas-python-l1-exam`), sau đó chạy trong thư mục `tofas-render-app`:
-
-```bash
-git remote add origin https://github.com/<tai-khoan-cua-ban>/tofas-python-l1-exam.git
-git push -u origin main
-```
-
-### Bước 2: Tạo Gmail App Password (16 ký tự) cho `trungoetze@gmail.com`
-1. Bật **Xác minh 2 bước (2-Step Verification)** tại [https://myaccount.google.com/security](https://myaccount.google.com/security).
-2. Vào [https://myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), tạo mật khẩu ứng dụng (tên bất kỳ, ví dụ `Render TOFAS`), sao chép chuỗi 16 ký tự (bỏ dấu cách).
-
-### Bước 3: Deploy trên Render (`onrender.com`)
-1. Đăng nhập [https://dashboard.render.com/](https://dashboard.render.com/) > **New +** > **Blueprint** (hoặc **Web Service**), kết nối tới repository vừa đẩy lên GitHub.
-2. Render tự đọc file [`render.yaml`](./render.yaml) và điền sẵn các biến môi trường:
-   - `RECIPIENT_EMAILS`: `huy.nguyenquang@thedeweyschool.edu.vn,trungoetze@gmail.com`
-   - `SMTP_HOST`: `smtp.gmail.com`
-   - `SMTP_PORT`: `465`
-   - `SMTP_USER`: `trungoetze@gmail.com`
-   - `SMTP_PASS`: *(dán App Password 16 ký tự ở Bước 2 vào đây)*
-3. Nhấn **Apply / Deploy**. Sau khoảng 1–2 phút, Render sẽ cấp link công khai dạng `https://tofas-python-l1-exam.onrender.com` để gửi cho giáo viên và học sinh.
+1. Tạo tài khoản miễn phí tại [https://www.brevo.com/](https://www.brevo.com/) bằng email **`trungoetze@gmail.com`** (email này tự động là Sender hợp lệ).
+2. Vào **Settings > SMTP & API > API Keys** ([https://app.brevo.com/settings/keys/api](https://app.brevo.com/settings/keys/api)), nhấn **Generate a new API key** và sao chép key (bắt đầu bằng `xkeysib-...`).
+3. Trên [Render Dashboard](https://dashboard.render.com/), mở service **`tofas-python-l1-exam` > Environment**, thêm/sửa biến:
+   - `BREVO_API_KEY` = *(dán API key `xkeysib-...`)*
+   - `SENDER_EMAIL` = `trungoetze@gmail.com`
+   - `RECIPIENT_EMAILS` = `huy.nguyenquang@thedeweyschool.edu.vn,trungoetze@gmail.com`
+   *(Nếu có sẵn `SMTP_PASS` cũ thì có thể xóa hoặc giữ nguyên, server sẽ tự ưu tiên `BREVO_API_KEY`.)*
+4. Nhấn **Save, rebuild, and deploy**.
 
 ---
 
@@ -37,7 +26,7 @@ git push -u origin main
 ```bash
 npm install
 cp .env.example .env
-# Điền SMTP_PASS vào .env nếu muốn test gửi email thật
+# Điền BREVO_API_KEY (hoặc SMTP_PASS nếu test local) vào .env
 npm start
 ```
 

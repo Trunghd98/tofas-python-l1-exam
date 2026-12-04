@@ -150,18 +150,19 @@ function buildEmailContent(result) {
 
 async function dispatchEmail(result) {
   const recipients = getRecipients();
+  const brevoKey = (process.env.BREVO_API_KEY || "").trim();
   const resendKey = (process.env.RESEND_API_KEY || "").trim();
   const smtpUser = (process.env.SMTP_USER || "").trim();
   const smtpPass = (process.env.SMTP_PASS || "").trim();
   const smtpHost = (process.env.SMTP_HOST || "smtp.gmail.com").trim();
   const smtpPort = Number(process.env.SMTP_PORT || 465);
 
-  if (!resendKey && (!smtpUser || !smtpPass)) {
+  if (!brevoKey && !resendKey && (!smtpUser || !smtpPass)) {
     return {
       sent: false,
       configured: false,
       recipients,
-      message: "Máy chủ chưa cấu hình SMTP_PASS (Gmail App Password) trên Render.",
+      message: "Máy chủ chưa cấu hình BREVO_API_KEY (hoặc SMTP_PASS) trên Render.",
     };
   }
 
@@ -170,6 +171,44 @@ async function dispatchEmail(result) {
     result.studentEmail && result.studentEmail.includes("@")
       ? result.studentEmail
       : undefined;
+
+  if (brevoKey) {
+    const senderEmail = (
+      process.env.SENDER_EMAIL ||
+      process.env.SMTP_USER ||
+      "trungoetze@gmail.com"
+    ).trim();
+    const payload = {
+      sender: { name: "TOFAS Python L1", email: senderEmail },
+      to: recipients.map((email) => ({ email })),
+      subject: mail.subject,
+      htmlContent: mail.html,
+      textContent: mail.text,
+    };
+    if (replyTo) {
+      payload.replyTo = { email: replyTo };
+    }
+    const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": brevoKey,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!resp.ok) {
+      const body = await resp.text();
+      throw new Error(`Brevo HTTP ${resp.status}: ${body}`);
+    }
+    return {
+      sent: true,
+      configured: true,
+      provider: "brevo",
+      recipients,
+      message: `Đã gửi kết quả về ${recipients.join(" và ")}`,
+    };
+  }
 
   if (resendKey) {
     const fromEmail =
@@ -207,20 +246,31 @@ async function dispatchEmail(result) {
     host: smtpHost,
     port: smtpPort,
     secure: smtpPort === 465,
+    connectionTimeout: 10000,
     auth: {
       user: smtpUser,
       pass: smtpPass,
     },
   });
 
-  await transporter.sendMail({
-    from: `"TOFAS Python L1" <${smtpUser}>`,
-    to: recipients.join(", "),
-    replyTo,
-    subject: mail.subject,
-    text: mail.text,
-    html: mail.html,
-  });
+  try {
+    await transporter.sendMail({
+      from: `"TOFAS Python L1" <${smtpUser}>`,
+      to: recipients.join(", "),
+      replyTo,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+    });
+  } catch (smtpErr) {
+    const msg = smtpErr && smtpErr.message ? smtpErr.message : String(smtpErr);
+    if (msg.includes("timeout") || smtpErr.code === "ETIMEDOUT") {
+      throw new Error(
+        "SMTP bị chặn cổng 465/587 trên Render Free. Hãy dùng BREVO_API_KEY (gửi qua HTTPS port 443)."
+      );
+    }
+    throw smtpErr;
+  }
 
   return {
     sent: true,
@@ -231,16 +281,23 @@ async function dispatchEmail(result) {
   };
 }
 
+function getActiveProvider() {
+  if ((process.env.BREVO_API_KEY || "").trim()) return "brevo";
+  if ((process.env.RESEND_API_KEY || "").trim()) return "resend";
+  if ((process.env.SMTP_USER || "").trim() && (process.env.SMTP_PASS || "").trim()) {
+    return "smtp";
+  }
+  return null;
+}
+
 app.get("/api/health", (req, res) => {
   const recipients = getRecipients();
-  const emailConfigured = Boolean(
-    (process.env.RESEND_API_KEY || "").trim() ||
-      ((process.env.SMTP_USER || "").trim() && (process.env.SMTP_PASS || "").trim())
-  );
+  const provider = getActiveProvider();
   res.json({
     ok: true,
     exams: EXAMS.length,
-    emailConfigured,
+    emailConfigured: Boolean(provider),
+    provider,
     recipients,
   });
 });
