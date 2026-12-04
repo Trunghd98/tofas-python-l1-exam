@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luyện thi TOFAS Python Level 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- VIEW 1: LANDING / START -->
+      <section id="view-landing" class="view view-landing">
+        <header class="landing-topbar">
+          <div class="brand-mark">
+            <span class="brand-badge" aria-hidden="true">Py</span>
+            <div>
+              <h1 id="course-title" class="site-title">Luyện thi TOFAS Python Level 1</h1>
+              <p id="teacher-note" class="site-subtitle">
+                Kết quả sẽ được chấm trên máy chủ và gửi về email giáo viên (huy.nguyenquang@thedeweyschool.edu.vn) và quản lý (trungoetze@gmail.com).
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <main class="landing-grid">
+          <div class="landing-left">
+            <div class="intro-block">
+              <h2>Chọn đề luyện tập</h2>
+              <p class="intro-text">
+                Mỗi đề gồm 20 câu trắc nghiệm đọc hiểu và sửa lỗi chương trình Python cơ bản.
+                Bài thi không giới hạn thời gian; đồng hồ sẽ tự động ghi nhận thời gian làm bài thực tế của bạn.
+              </p>
+            </div>
+
+            <div id="exam-selector" class="exam-list" role="radiogroup" aria-label="Danh sách đề thi">
+              <p class="intro-text">Đang tải danh sách đề thi...</p>
+            </div>
+          </div>
+
+          <div class="landing-right">
+            <form id="start-form" class="student-card" novalidate>
+              <h2>Thông tin học sinh</h2>
+              <p class="form-hint">Điền đầy đủ thông tin để giáo viên ghi nhận kết quả làm bài.</p>
+
+              <div class="field">
+                <label for="student-name">Họ và tên <span class="req">*</span></label>
+                <input
+                  id="student-name"
+                  name="studentName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Ví dụ: Nguyễn Minh Anh"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="student-class">Lớp hoặc mã học sinh <span class="req">*</span></label>
+                <input
+                  id="student-class"
+                  name="studentClass"
+                  type="text"
+                  placeholder="Ví dụ: 8A1 hoặc HS012"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="student-email">Email học sinh (không bắt buộc)</label>
+                <input
+                  id="student-email"
+                  name="studentEmail"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="hocsinh@example.com"
+                />
+              </div>
+
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+
+              <div id="draft-resume-box" class="draft-box" hidden>
+                <p id="draft-resume-text"></p>
+                <div class="draft-actions">
+                  <button type="button" id="btn-resume-draft" class="btn btn-secondary btn-sm">
+                    Làm tiếp bài đang dở
+                  </button>
+                  <button type="button" id="btn-discard-draft" class="btn btn-ghost btn-sm">
+                    Làm lại từ đầu
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-start-exam" class="btn btn-primary btn-block" disabled>
+                Đang tải đề...
+              </button>
+            </form>
+          </div>
+        </main>
+      </section>
+
+      <!-- VIEW 2: EXAM -->
+      <section id="view-exam" class="view view-exam" hidden>
+        <header class="exam-topbar">
+          <div class="exam-topbar-inner">
+            <div class="exam-meta">
+              <strong id="active-exam-title" class="exam-name"></strong>
+              <span id="active-student-info" class="student-pill"></span>
+            </div>
+
+            <div class="exam-controls">
+              <div class="status-metric" title="Thời gian đã làm">
+                <span class="metric-label">Thời gian</span>
+                <span id="exam-timer" class="metric-value mono">00:00</span>
+              </div>
+              <div class="status-metric" title="Số câu đã chọn đáp án">
+                <span class="metric-label">Đã làm</span>
+                <span id="exam-progress" class="metric-value mono">0 / 20</span>
+              </div>
+              <button type="button" id="btn-submit-top" class="btn btn-primary btn-sm">
+                Nộp bài
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="exam-workspace">
+          <main class="question-stage">
+            <article class="question-card">
+              <div class="question-header">
+                <span id="question-number" class="question-num">Câu 1 / 20</span>
+                <span id="question-type-badge" class="type-badge" hidden>Chọn nhiều đáp án</span>
+              </div>
+
+              <p id="question-prompt" class="question-prompt"></p>
+
+              <div id="question-code-wrap" class="code-panel-wrap" hidden>
+                <div id="question-code-label" class="code-panel-label">Python</div>
+                <pre id="question-code" class="code-block"><code></code></pre>
+              </div>
+
+              <div id="options-list" class="options-list"></div>
+            </article>
+
+            <div class="question-footer">
+              <button type="button" id="btn-prev" class="btn btn-secondary">
+                Câu trước
+              </button>
+              <button type="button" id="btn-flag" class="btn btn-ghost">
+                Đánh dấu xem lại
+              </button>
+              <button type="button" id="btn-next" class="btn btn-primary">
+                Câu tiếp theo
+              </button>
+            </div>
+          </main>
+
+          <aside class="navigator-panel" aria-label="Bảng điều hướng câu hỏi">
+            <div class="navigator-header">
+              <h2>Danh sách câu hỏi</h2>
+              <button type="button" id="btn-exit-exam" class="btn-link">Đổi đề</button>
+            </div>
+            <div id="question-grid" class="question-grid"></div>
+            <div class="navigator-legend">
+              <span><i class="dot dot-current"></i> Đang xem</span>
+              <span><i class="dot dot-answered"></i> Đã trả lời</span>
+              <span><i class="dot dot-flagged"></i> Xem lại</span>
+              <span><i class="dot dot-empty"></i> Chưa làm</span>
+            </div>
+            <button type="button" id="btn-submit-side" class="btn btn-primary btn-block">
+              Nộp bài
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULT & REVIEW -->
+      <section id="view-result" class="view view-result" hidden>
+        <header class="result-topbar">
+          <div class="result-topbar-inner">
+            <div>
+              <h1 id="result-exam-title" class="result-title">Kết quả bài thi</h1>
+              <p id="result-student-meta" class="result-subtitle"></p>
+            </div>
+            <div class="result-top-actions">
+              <button type="button" id="btn-next-exam" class="btn btn-primary btn-sm">
+                Làm tiếp Đề L1-2
+              </button>
+              <button type="button" id="btn-back-home" class="btn btn-secondary btn-sm">
+                Quay về trang chọn đề
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="result-content">
+          <div class="score-summary">
+            <div class="score-tile score-main">
+              <span class="score-label">Số câu đúng</span>
+              <strong id="result-correct-count" class="score-number">0 / 20</strong>
+            </div>
+            <div class="score-tile">
+              <span class="score-label">Điểm quy đổi (hệ 10)</span>
+              <strong id="result-score-10" class="score-number">0.0</strong>
+            </div>
+            <div class="score-tile">
+              <span class="score-label">Tỷ lệ chính xác</span>
+              <strong id="result-percent" class="score-number">0%</strong>
+            </div>
+            <div class="score-tile">
+              <span class="score-label">Thời gian làm bài</span>
+              <strong id="result-duration" class="score-number mono">00:00</strong>
+            </div>
+          </div>
+
+          <div id="email-status-banner" class="status-banner" role="status">
+            <div class="status-banner-body">
+              <strong id="email-status-title">Đang xử lý...</strong>
+              <p id="email-status-desc"></p>
+            </div>
+            <div class="status-banner-actions">
+              <button type="button" id="btn-retry-email" class="btn btn-secondary btn-sm" hidden>
+                Gửi lại
+              </button>
+              <button type="button" id="btn-copy-summary" class="btn btn-ghost btn-sm">
+                Sao chép tóm tắt
+              </button>
+            </div>
+          </div>
+
+          <div class="review-toolbar">
+            <h2>Chi tiết bài làm</h2>
+            <div class="filter-tabs" role="tablist" aria-label="Lọc câu hỏi">
+              <button type="button" class="filter-tab is-active" data-filter="all">
+                Tất cả (20)
+              </button>
+              <button type="button" class="filter-tab" data-filter="correct">
+                Câu đúng (0)
+              </button>
+              <button type="button" class="filter-tab" data-filter="wrong">
+                Câu sai (0)
+              </button>
+            </div>
+          </div>
+
+          <div id="review-list" class="review-list"></div>
+        </main>
+      </section>
+    </div>
+
+    <!-- SUBMIT CONFIRM MODAL -->
+    <div id="submit-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title">Xác nhận nộp bài</h2>
+        <p id="modal-message"></p>
+        <div class="modal-actions">
+          <button type="button" id="btn-modal-cancel" class="btn btn-secondary">
+            Quay lại kiểm tra
+          </button>
+          <button type="button" id="btn-modal-confirm" class="btn btn-primary">
+            Xác nhận nộp bài
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1556 @@
+[
+  {
+    "title": "Tài liệu luyện tập TOFAS Python L1-1",
+    "slug": "tofas-python-l1-1",
+    "course": "Thi thử TOFAS Python level 1",
+    "exam_type": "Trắc nghiệm",
+    "exam_id": 202,
+    "resume_id": 37953,
+    "source_url": "https://daotao.codestar.vn/user/exam/202/do",
+    "created_at": "2025-10-07 14:53:56",
+    "crawled_at": "2026-12-04",
+    "total_questions": 20,
+    "total_images": 0,
+    "questions": [
+      {
+        "index": 1,
+        "question_id": "9371",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "print(7 + 5 * 2)\nprint(9 - 4 * 2)",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-30976",
+            "is_code": false,
+            "content": "17\n1"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-30977",
+            "is_code": false,
+            "content": "24\n10"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-30978",
+            "is_code": false,
+            "content": "37\n5"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-30979",
+            "is_code": false,
+            "content": "2\n10"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Phép nhân (*) được thực hiện trước phép cộng/trừ: 7 + 5 * 2 = 7 + 10 = 17 và 9 - 4 * 2 = 9 - 8 = 1. Hai lệnh print() in kết quả trên 2 dòng riêng biệt."
+      },
+      {
+        "index": 2,
+        "question_id": "9372",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"CodeStar\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-30980",
+            "is_code": true,
+            "content": "academy = \"CodeStar\"\n\nprint(academy)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-30981",
+            "is_code": true,
+            "content": "academy = \"\"CodeStar\"\"\n\nprint(academy)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-30982",
+            "is_code": true,
+            "content": "academy = CodeStar\n\nprint(academy)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-30983",
+            "is_code": true,
+            "content": "academy = \"CodeStar\"\n\n    print(academy)"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Chuỗi hợp lệ dùng cặp dấu ngoặc kép \"CodeStar\". Phương án B thừa dấu ngoặc, C thiếu ngoặc quanh chuỗi, D thụt đầu dòng sai cú pháp ở lệnh print."
+      },
+      {
+        "index": 3,
+        "question_id": "9373",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"88\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-30984",
+            "is_code": true,
+            "content": "a = 22\nb = 4\n\na = a * b\nprint(b)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-30985",
+            "is_code": true,
+            "content": "a = 22\nb = 4\n\nb = a * b\nprint(a)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-30986",
+            "is_code": true,
+            "content": "a = 22\nb = 4\n\na = a x b\nprint(a)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-30987",
+            "is_code": true,
+            "content": "a = 22\nb = 4\n\na = a * b\nprint(a)"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Phép nhân trong Python dùng toán tử * (không dùng x), sau khi gán a = a * b (22 * 4 = 88) cần truyền biến a vào print(a)."
+      },
+      {
+        "index": 4,
+        "question_id": "9374",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "company = \"CodeStar\"\nprint(company)\n\ncompany = \"Kaopiz\"\nprint(company)",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-30988",
+            "is_code": false,
+            "content": "CodeStar\nKaopiz"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-30989",
+            "is_code": false,
+            "content": "CodeStar\nCodeStar"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-30990",
+            "is_code": false,
+            "content": "Kaopiz\nKaopiz"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-30991",
+            "is_code": false,
+            "content": "Kaopiz\nCodeStar"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Lệnh print(company) đầu tiên in \"CodeStar\". Sau đó biến company được gán lại giá trị \"Kaopiz\" nên lệnh print(company) thứ hai in \"Kaopiz\"."
+      },
+      {
+        "index": 5,
+        "question_id": "9375",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "fruit = \"Grape\"\nfruit = \"Mango\"\n\nprint(fruit)\nfruit = \"Apple\"\nfruit = \"Orange\"",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-30992",
+            "is_code": false,
+            "content": "Mango"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-30993",
+            "is_code": false,
+            "content": "Grape"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-30994",
+            "is_code": false,
+            "content": "Apple"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-30995",
+            "is_code": false,
+            "content": "Orange"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Tại thời điểm gọi print(fruit), giá trị mới nhất của fruit là \"Mango\". Hai dòng gán \"Apple\" và \"Orange\" diễn ra sau lệnh print nên không ảnh hưởng kết quả in ra."
+      },
+      {
+        "index": 6,
+        "question_id": "9376",
+        "input_type": "checkbox",
+        "question_type": "multiple_choice",
+        "prompt": "Select the program that outputs \"Cat\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-30996",
+            "is_code": true,
+            "content": "pet1 = \"Dog\"\npet2 = \"Cat\"\n\npet1 = pet2\npet2 = pet1\nprint(pet2)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-30997",
+            "is_code": true,
+            "content": "pet1 = Dog\npet2 = Cat\n\npet1 = pet2\npet2 = pet1\nprint(pet2)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-30998",
+            "is_code": true,
+            "content": "pet1 = Dog\npet2 = Cat\n\npet1 = pet2\npet2 = pet1\nprint(pet1)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-30999",
+            "is_code": true,
+            "content": "pet1 = \"Dog\"\npet2 = \"Cat\"\n\npet1 = pet2\npet2 = pet1\nprint(pet1)"
+          }
+        ],
+        "correct_answers": [
+          "A",
+          "D"
+        ],
+        "explanation": "Đây là câu chọn nhiều đáp án (checkbox). Cả \"Dog\" và \"Cat\" đều phải đặt trong dấu ngoặc kép (loại B, C). Sau pet1 = pet2 và pet2 = pet1, cả pet1 và pet2 đều giữ chuỗi \"Cat\", nên print(pet2) (A) và print(pet1) (D) đều in ra \"Cat\"."
+      },
+      {
+        "index": 7,
+        "question_id": "9377",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "People weighing more than 100kg are obese!\nSo you should excercise!",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31000",
+            "is_code": true,
+            "content": "weight == 119\nheight == 170\nname == \"Palmer\"\n\nprint(\"People weighing more than 100kg are obese!\")\nif weight > 100:\n    print(\"So you should excercise!\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31001",
+            "is_code": true,
+            "content": "weight = 119\nheight = 170\nname = \"Palmer\"\n\nprint(\"People weighing more than 100kg are obese!\")\nif weight > 100:\n    print(\"So you should excercise!\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31002",
+            "is_code": true,
+            "content": "weight = \"119\"\nheight = \"170\"\nname = \"Palmer\"\n\nprint(\"People weighing more than 100kg are obese!\")\nif weight > 100:\n    print(\"So you should excercise!\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31003",
+            "is_code": true,
+            "content": "weight = 119\nheight = 170\nname = \"Palmer\"\n\nprint(\"People weighing more than 100kg are obese!\")\nif weight > \"100\":\n    print(\"So you should excercise!\")"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Gán biến dùng một dấu = (loại A dùng ==), và giá trị cân nặng phải là số nguyên 119 để so sánh weight > 100 hợp lệ (loại C, D vì so sánh chuỗi với số sẽ báo lỗi TypeError)."
+      },
+      {
+        "index": 8,
+        "question_id": "9378",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"44\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31004",
+            "is_code": true,
+            "content": "if 13 < 24:\n    print(4 * 11)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31005",
+            "is_code": true,
+            "content": "if 13 < 24:\n    print(4 x 11)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31006",
+            "is_code": true,
+            "content": "13 < 24:\n    print(4 x 11)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31007",
+            "is_code": true,
+            "content": "13 < 24:\n    print(4 * 11)"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Câu lệnh điều kiện cần bắt đầu bằng từ khóa if (loại C, D) và phép nhân dùng dấu * thay vì x (loại B)."
+      },
+      {
+        "index": 9,
+        "question_id": "9379",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"Bob is older than Alice according to their ages\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31008",
+            "is_code": true,
+            "content": "aliceAge = 12\nbobAge = 14\ncharlieAge = 11\n\nif aliceAge > bobAge:\n    print(\"Alice is older than Bob according to their ages\")\n    else:\n        print(\"Bob is older than Alice according to their ages\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31009",
+            "is_code": true,
+            "content": "aliceAge = 12\nbobAge = 14\ncharlieAge = 11\n\nif aliceAge > bobAge:\n    print(\"Alice is older than Bob according to their ages\")\nelse:\n    print(\"Bob is older than Alice according to their ages\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31010",
+            "is_code": true,
+            "content": "aliceAge = 12\nbobAge = 14\ncharlieAge = 11\n\nif aliceAge > bobAge:\n    print(\"Alice is older than Bob according to their ages\")\nelse aliceAge < bobAge:\n    print(\"Bob is older than Alice according to their ages\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31011",
+            "is_code": true,
+            "content": "aliceAge = 12\nbobAge = 14\ncharlieAge = 11\n\nif aliceAge > bobAge:\n    print(\"Alice is older than Bob according to their ages\")\nelse if:\n    print(\"Bob is older than Alice according to their ages\")"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Từ khóa else: phải thẳng hàng với if, không có điều kiện đi kèm và không viết else if (Python dùng elif)."
+      },
+      {
+        "index": 10,
+        "question_id": "9380",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"The favorite color is not blue, it is something else\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31012",
+            "is_code": true,
+            "content": "favoriteColor = \"red\"\nbackupColor = \"green\"\nleastFavoriteColor = \"yellow\"\n\nif favoriteColor == \"blue\":\n    print(\"The favorite color is blue, which is a cool color\")\nelse:\n    print(\"The favorite color is not blue, it is something else\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31013",
+            "is_code": true,
+            "content": "favoriteColor = \"red\"\nbackupColor = \"green\"\nleastFavoriteColor = \"yellow\"\n\nif favoriteColor != \"blue\":\n    print(The favorite color is blue, which is a cool color)\nelse:\n    print(The favorite color is not blue, it is something else)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31014",
+            "is_code": true,
+            "content": "favoriteColor = \"red\"\nbackupColor = \"green\"\nleastFavoriteColor = \"yellow\"\n\nif favoriteColor == \"blue\":\n    print(The favorite color is blue, which is a cool color)\nelse:\n    print(The favorite color is not blue, it is something else)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31015",
+            "is_code": true,
+            "content": "favoriteColor = \"red\"\nbackupColor = \"green\"\nleastFavoriteColor = \"yellow\"\n\nif favoriteColor != \"blue\":\n    print(\"The favorite color is blue, which is a cool color\")\nelse:\n    print(\"The favorite color is not blue, it is something else\")"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Biến favoriteColor có giá trị \"red\" nên điều kiện favoriteColor == \"blue\" sai, chương trình đi vào nhánh else và in \"The favorite color is not blue, it is something else\". Các phương án B, C thiếu ngoặc kép trong print() ở nhánh if (lỗi cú pháp), còn D kiểm tra != \"blue\"."
+      },
+      {
+        "index": 11,
+        "question_id": "9381",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"Keep trying! Your average score did not go above 90 points\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31016",
+            "is_code": true,
+            "content": "math = 95\nenglish = 85\nscience = 90\n\naverage = math + english + science / 3\nif average > 90:\n    print(\"Congratulations! Your average score is above 90 points\")\nelse:\n    print(\"Keep trying! Your average score did not go above 90 points\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31017",
+            "is_code": true,
+            "content": "math = 95\nenglish = 85\nscience = 90\n\naverage = (math + english + science) : 3\nif average > 90:\n    print(\"Congratulations! Your average score is above 90 points\")\nelse:\n    print(\"Keep trying! Your average score did not go above 90 points\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31018",
+            "is_code": true,
+            "content": "math = 95\nenglish = 85\nscience = 90\n\naverage = math + english + science : 3\nif average > 90:\n    print(\"Congratulations! Your average score is above 90 points\")\nelse:\n    print(\"Keep trying! Your average score did not go above 90 points\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31019",
+            "is_code": true,
+            "content": "math = 95\nenglish = 85\nscience = 90\n\naverage = (math + english + science) / 3\nif average > 90:\n    print(\"Congratulations! Your average score is above 90 points\")\nelse:\n    print(\"Keep trying! Your average score did not go above 90 points\")"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Phép chia trong Python dùng dấu / (không dùng :) và cần ngoặc đơn (math + english + science) / 3 = (95 + 85 + 90) / 3 = 90.0. Vì 90.0 > 90 là False nên chạy nhánh else."
+      },
+      {
+        "index": 12,
+        "question_id": "9382",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"The total number of fruits is correct\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31020",
+            "is_code": true,
+            "content": "apple = 5\nbanana = 15\nfruit = 20\n\napple = apple + banana\napple == fruit:\n    print(\"The total number of fruits is correct\")\nelse:\n    print(\"The total number of fruits is not correct\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31021",
+            "is_code": true,
+            "content": "apple = 5\nbanana = 15\nfruit = 20\n\napple = apple * banana\napple = fruit:\n    print(\"The total number of fruits is correct\")\nelse:\n    print(\"The total number of fruits is not correct\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31022",
+            "is_code": true,
+            "content": "apple = 5\nbanana = 15\nfruit = 20\n\napple = apple + banana\nif apple == fruit:\n    print(\"The total number of fruits is correct\")\nelse:\n    print(\"The total number of fruits is not correct\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31023",
+            "is_code": true,
+            "content": "apple = 5\nbanana = 15\nfruit = 20\n\napple = apple + banana\nif apple = fruit:\n    print(\"The total number of fruits is correct\")\nelse:\n    print(\"The total number of fruits is not correct\")"
+          }
+        ],
+        "correct_answers": [
+          "C"
+        ],
+        "explanation": "Phép cộng dùng + (5 + 15 = 20), câu lệnh điều kiện phải có từ khóa if và dùng toán tử so sánh == (if apple == fruit:)."
+      },
+      {
+        "index": 13,
+        "question_id": "9383",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "The weather is hot\nWe go to the beach\nI will swim in the sea",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31024",
+            "is_code": true,
+            "content": "temperature = 36\n\nif temperature < 35:\n    print(\"The weather is hot\")\n\nif temperature < 30:\n    print(\"We go to the beach\")\nelse:\n    print(\"We stay at home\")\n\nprint(\"I will swim in the sea\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31025",
+            "is_code": true,
+            "content": "temperature = 36\n\nif temperature > 35:\n    print(\"The weather is hot\")\n\nif temperature > 30:\n    print(\"We go to the beach\")\nelse:\n    print(\"We stay at home\")\n\nprint(\"I will swim in the sea\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31026",
+            "is_code": true,
+            "content": "temperature = 36\n\nif temperature > 35:\n    print(\"The weather is hot\")\n\nif temperature < 30:\n    print(\"We go to the beach\")\nelse:\n    print(\"We stay at home\")\n\nprint(\"I will swim in the sea\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31027",
+            "is_code": true,
+            "content": "temperature = 36\n\nif temperature < 35:\n    print(\"The weather is hot\")\n\nif temperature > 30:\n    print(\"We go to the beach\")\nelse:\n    print(\"We stay at home\")\n\nprint(\"I will swim in the sea\")"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Với temperature = 36: điều kiện temperature > 35 đúng (in dòng 1), điều kiện temperature > 30 đúng (in dòng 2), và lệnh print(\"I will swim in the sea\") ở ngoài if luôn được thực thi (dòng 3)."
+      },
+      {
+        "index": 14,
+        "question_id": "9384",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"English score is higher than Math\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31028",
+            "is_code": true,
+            "content": "mathScore = 85\nenglishScore = 92\nscienceScore = 100\n\nif mathScore < englishScore:\n    print(\"English score is higher than Math\")\nelse:\n    print(\"Math score is higher than English\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31029",
+            "is_code": true,
+            "content": "mathScore 85\nenglishScore 92\nscienceScore 100\n\nif mathScore > englishScore:\n    print(\"English score is higher than Math\")\nelse:\n    print(\"Math score is higher than English\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31030",
+            "is_code": true,
+            "content": "mathScore = 85\nenglishScore = 92\nscienceScore = 100\n\nif mathScore > englishScore:\n    print(\"English score is higher than Math\")\nelse:\n    print(\"Math score is higher than English\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31031",
+            "is_code": true,
+            "content": "mathScore 85\nenglishScore 92\nscienceScore 100\n\nif mathScore < englishScore:\n    print(\"English score is higher than Math\")\nelse:\n    print(\"Math score is higher than English\")"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Gán giá trị biến phải có dấu = (loại B, D). Vì mathScore (85) < englishScore (92) là True nên chọn điều kiện mathScore < englishScore để in \"English score is higher than Math\"."
+      },
+      {
+        "index": 15,
+        "question_id": "9385",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"They finished at different times\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31032",
+            "is_code": true,
+            "content": "runnerA = 12\nrunnerB = 15\nrunnerC = 14\n\nif runnerA == runnerB:\n    print(\"They finished at different times\")\nelse:\n    print(\"They finished at the same time\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31033",
+            "is_code": true,
+            "content": "runnerA = 12\nrunnerB = 15\nrunnerC = 14\n\nif runnerA != runnerB:\n    print(\"They finished at different times\")\nelse:\n    print(\"They finished at the same time\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31034",
+            "is_code": true,
+            "content": "runnerA = 12\nrunnerB = 15\nrunnerC = 14\n\nif runnerA != runnerB:\n    print(They finished at different times)\nelse:\n    print(They finished at the same time)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31035",
+            "is_code": true,
+            "content": "runnerA = 12\nrunnerB = 15\nrunnerC = 14\n\nif runnerA == runnerB:\n    print(They finished at different times)\nelse:\n    print(They finished at the same time)"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Với runnerA = 12 và runnerB = 15, điều kiện runnerA != runnerB đúng và chuỗi trong print() phải được đặt trong dấu ngoặc kép."
+      },
+      {
+        "index": 16,
+        "question_id": "9386",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "m = 30\nn = 10\nans = 0\n\nif m / n > 3:\n    ans = (m * n) - n\nelif m / n == 3:\n    ans = (m + n) * n\nelse:\n    ans = (m - n) / n\n\nprint(ans)",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31036",
+            "is_code": false,
+            "content": "270"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31037",
+            "is_code": false,
+            "content": "400"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31038",
+            "is_code": false,
+            "content": "2"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31039",
+            "is_code": false,
+            "content": "0"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Với m = 30, n = 10 thì m / n = 3.0. Nhánh if m / n > 3 sai, nhánh elif m / n == 3 đúng nên ans = (30 + 10) * 10 = 400."
+      },
+      {
+        "index": 17,
+        "question_id": "9387",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "You collected a large number of apples\nAfter giving some away, you have only a few apples left",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31040",
+            "is_code": true,
+            "content": "apples = 10\nif apples < 5:\n    print(\"You collected a large number of apples\")\n\napples = apples - 8\nif apples > 5:\n    print(\"After giving some away, you have only a few apples left\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31041",
+            "is_code": true,
+            "content": "apples = 10\nif apples < 5:\n    print(\"You collected a large number of apples\")\n\napples = apples - 8\nif apples < 5:\n    print(\"After giving some away, you have only a few apples left\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31042",
+            "is_code": true,
+            "content": "apples = 10\nif apples > 5:\n    print(\"You collected a large number of apples\")\n\napples = apples - 8\nif apples > 5:\n    print(\"After giving some away, you have only a few apples left\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31043",
+            "is_code": true,
+            "content": "apples = 10\nif apples > 5:\n    print(\"You collected a large number of apples\")\n\napples = apples - 8\nif apples < 5:\n    print(\"After giving some away, you have only a few apples left\")"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Ban đầu apples = 10 > 5 (đúng) nên in thông báo đầu; sau khi apples = 10 - 8 = 2 < 5 (đúng) nên in thông báo thứ hai."
+      },
+      {
+        "index": 18,
+        "question_id": "9388",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "Ha Noi\nHai Phong",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31044",
+            "is_code": true,
+            "content": "city = Ha Noi\ncity = Hai Phong\n\nprint(city)\nprint(city)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31045",
+            "is_code": true,
+            "content": "city = \"Ha Noi\"\nprint(city)\n\ncity = \"Hai Phong\"\nprint(city)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31046",
+            "is_code": true,
+            "content": "city = \"Hai Phong\"\nprint(city)\n\ncity = \"Ha Noi\"\nprint(city)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31047",
+            "is_code": true,
+            "content": "city = Hai Phong\nprint(city)\n\ncity = Ha Noi\nprint(city)"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Chuỗi \"Ha Noi\" và \"Hai Phong\" phải đặt trong dấu ngoặc kép; gán \"Ha Noi\" trước, in ra, rồi gán \"Hai Phong\" và in ra."
+      },
+      {
+        "index": 19,
+        "question_id": "9389",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "You gained extra points\n30",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31048",
+            "is_code": true,
+            "content": "score = 10\n\nif score < 15:\n    score = score * 2 + score\n    print(\"You gained extra points\")\n\nprint(score)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31049",
+            "is_code": true,
+            "content": "score = 10\n\nif score < 15:\n    score = score * 2 + score\nelse:\n    print(\"You gained extra points\")\n\nprint(score)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31050",
+            "is_code": true,
+            "content": "score = 10\n\nprint(score)\nif score < 15:\n    score = score * 2 + score\nelse:\n    print(\"You gained extra points\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31051",
+            "is_code": true,
+            "content": "score = 10\n\nprint(score)\nif score < 15:\n    score = score * 2 + score\n    print(\"You gained extra points\")"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Ban đầu score = 10 < 15 nên thực hiện score = 10 * 2 + 10 = 30, in \"You gained extra points\", rồi ra ngoài if mới in score là 30."
+      },
+      {
+        "index": 20,
+        "question_id": "9390",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "Got extra apples\n18",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31052",
+            "is_code": true,
+            "content": "apples = 12\nbonus = 6\n\nif apples > 15:\n    apples = apples * 2 - bonus\n    print(\"Too many apples\")\nelse:\n    apples = apples + bonus\n    print(\"Got extra apples\")\n\nprint(apples)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31053",
+            "is_code": true,
+            "content": "apples = 12\nbonus = 6\n\nif apples > 15:\n    apples = apples * 2 - bonus\n    print(\"Too many apples\")\nelse apples == 12:\n    apples = apples + bonus\n    print(\"Got extra apples\")\n\nprint(apples)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31054",
+            "is_code": true,
+            "content": "apples = 12\nbonus = 6\n\nif apples < 15:\n    apples = apples * 2 - bonus\n    print(\"Too many apples\")\nelse apples == 12:\n    apples = apples + bonus\n    print(\"Got extra apples\")\n\nprint(apples)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31055",
+            "is_code": true,
+            "content": "apples = 12\nbonus = 6\n\nif apples < 15:\n    apples = apples * 2 - bonus\n    print(\"Too many apples\")\nelse:\n    apples = apples + bonus\n    print(\"Got extra apples\")\n\nprint(apples)"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Với apples = 12, bonus = 6: điều kiện apples > 15 sai nên chạy nhánh else (cú pháp else: không kèm điều kiện), tính apples = 12 + 6 = 18, in \"Got extra apples\" rồi in 18."
+      }
+    ],
+    "short_title": "Đề L1-1"
+  },
+  {
+    "title": "Tài liệu luyện tập TOFAS Python L1-2",
+    "slug": "tofas-python-l1-2",
+    "course": "Thi thử TOFAS Python level 1",
+    "exam_type": "Trắc nghiệm",
+    "exam_id": 203,
+    "resume_id": 37952,
+    "source_url": "https://daotao.codestar.vn/user/exam/203/do",
+    "created_at": "2025-10-07 14:55:21",
+    "crawled_at": "2026-12-04",
+    "total_questions": 20,
+    "total_images": 0,
+    "questions": [
+      {
+        "index": 1,
+        "question_id": "9391",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "print(6 * 3 - 2 * 4)\nprint(8 + 2 * 3 - 10)",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31056",
+            "is_code": false,
+            "content": "24\n20"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31057",
+            "is_code": false,
+            "content": "10\n4"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31058",
+            "is_code": false,
+            "content": "24\n10"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31059",
+            "is_code": false,
+            "content": "64\n10"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Thực hiện phép nhân trước cộng/trừ: 6 * 3 - 2 * 4 = 18 - 8 = 10 và 8 + 2 * 3 - 10 = 8 + 6 - 10 = 4. Hai lệnh print() in trên 2 dòng."
+      },
+      {
+        "index": 2,
+        "question_id": "9392",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"Python\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31060",
+            "is_code": true,
+            "content": "language \"Python\"\n\nprint(language)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31061",
+            "is_code": true,
+            "content": "language == \"Python\"\n\nprint(language)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31062",
+            "is_code": true,
+            "content": "language = \"Python\"\n\nprint(language)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31063",
+            "is_code": true,
+            "content": "language = \"Python\"\n\nprint = language"
+          }
+        ],
+        "correct_answers": [
+          "C"
+        ],
+        "explanation": "Gán chuỗi cho biến dùng một dấu = (language = \"Python\"), và gọi hàm print(language) với cặp ngoặc tròn (không viết print = language)."
+      },
+      {
+        "index": 3,
+        "question_id": "9393",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"20\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31064",
+            "is_code": true,
+            "content": "a = 4\nb = 5\n\na = a x b\nprint(a)b"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31065",
+            "is_code": true,
+            "content": "a = 40\nb = 2\n\na = a : b\nprint(a)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31066",
+            "is_code": true,
+            "content": "a = 9\nb = 11\n\na = a + b\nprint(b)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31067",
+            "is_code": true,
+            "content": "a = 9\nb = 11\n\na = a + b\nprint(a)"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Phép cộng dùng + (9 + 11 = 20), sau khi gán a = a + b cần truyền biến a vào print(a) (không dùng x hay :, không viết print(a)b)."
+      },
+      {
+        "index": 4,
+        "question_id": "9394",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "animal = \"Snake\"\nprint(animal)\n\nanimal = \"Bear\"\nprint(animal)",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31068",
+            "is_code": false,
+            "content": "Snake\nanimal"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31069",
+            "is_code": false,
+            "content": "animal\nBear"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31070",
+            "is_code": false,
+            "content": "Snake\nBear"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31071",
+            "is_code": false,
+            "content": "animal\nanimal"
+          }
+        ],
+        "correct_answers": [
+          "C"
+        ],
+        "explanation": "Lần lượt gán animal = \"Snake\" rồi in ra \"Snake\", sau đó gán lại animal = \"Bear\" rồi in ra \"Bear\"."
+      },
+      {
+        "index": 5,
+        "question_id": "9395",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "color = \"Green\"\ncolor = \"Blue\"\ncolor = \"Red\"\n\nprint(color)\ncolor = \"Yellow\"",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31072",
+            "is_code": false,
+            "content": "Red"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31073",
+            "is_code": false,
+            "content": "Green"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31074",
+            "is_code": false,
+            "content": "Blue"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31075",
+            "is_code": false,
+            "content": "Yellow"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Tại thời điểm gọi print(color), biến color đang giữ giá trị cuối cùng được gán trước đó là \"Red\". Lệnh gán \"Yellow\" nằm sau print()."
+      },
+      {
+        "index": 6,
+        "question_id": "9396",
+        "input_type": "checkbox",
+        "question_type": "multiple_choice",
+        "prompt": "Select the program that outputs \"Noodle\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31076",
+            "is_code": true,
+            "content": "food1 \"Rice\"\nfood2 \"Noodle\"\n\nfood1 = food2\nprint(food1)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31077",
+            "is_code": true,
+            "content": "food1 == \"Rice\"\nfood2 == \"Noodle\"\n\nfood1 = food2\nprint(food1)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31078",
+            "is_code": true,
+            "content": "food1 = \"Rice\"\nfood2 = \"Noodle\"\n\nfood1 = food2\nprint(food1)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31079",
+            "is_code": true,
+            "content": "food1 = \"Rice\"\nfood2 = \"Noodle\"\n\nfood1 = food2\nprint(food2)"
+          }
+        ],
+        "correct_answers": [
+          "C",
+          "D"
+        ],
+        "explanation": "Đây là câu chọn nhiều đáp án (checkbox). Phép gán biến dùng một dấu = (loại A, B). Sau lệnh food1 = food2, cả food1 và food2 đều mang giá trị \"Noodle\", nên print(food1) (C) và print(food2) (D) đều in ra \"Noodle\"."
+      },
+      {
+        "index": 7,
+        "question_id": "9397",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "If you sleep more than 8 hours\nYou might feel tired",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31080",
+            "is_code": true,
+            "content": "workHours = 9\nsleepHours = 7\nrestHours = 1\n\nprint(\"If you sleep more than 8 hours\")\nif sleepHours < 8:\n    print(You might feel tired)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31081",
+            "is_code": true,
+            "content": "workHours = 9\nsleepHours = 7\nrestHours = 1\n\nprint(\"If you sleep more than 8 hours\")\nif sleepHours == 8:\n    print(\"You might feel tired\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31082",
+            "is_code": true,
+            "content": "workHours = 9\nsleepHours = 7\nrestHours = 1\n\nprint(\"If you sleep more than 8 hours\")\nif sleepHours > 8:\n    print(\"You might feel tired\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31083",
+            "is_code": true,
+            "content": "workHours = 9\nsleepHours = 7\nrestHours = 1\n\nprint(\"If you sleep more than 8 hours\")\nif sleepHours < 8:\n    print(\"You might feel tired\")"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Chuỗi cần đặt trong dấu ngoặc kép (loại A). Với sleepHours = 7, điều kiện sleepHours < 8 là True nên nhánh if thực thi và in \"You might feel tired\"."
+      },
+      {
+        "index": 8,
+        "question_id": "9398",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"30\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31084",
+            "is_code": true,
+            "content": "if 5 < 6:\n    print(60 : 2)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31085",
+            "is_code": true,
+            "content": "if 5 < 6:\n    print(5 x 6)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31086",
+            "is_code": true,
+            "content": "if 5 < 6:\n    print(5 + 6)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31087",
+            "is_code": true,
+            "content": "if 5 < 6:\n    print(5 * 6)"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Điều kiện 5 < 6 đúng, phép nhân trong Python dùng toán tử * (5 * 6 = 30), không dùng x hay :."
+      },
+      {
+        "index": 9,
+        "question_id": "9399",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"Jerry is shorter than Tom when we compare their heights\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31088",
+            "is_code": true,
+            "content": "heightTom = 140\nheightJerry = 35\nheightSpike = 150\n\nif heightJerry < heightTom:\n    (\"Jerry is shorter than Tom when we compare their heights\")\nelse:\n    (\"Jerry is taller than Tom when we compare their heights\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31089",
+            "is_code": true,
+            "content": "heightTom = 140\nheightJerry = 35\nheightSpike = 150\n\nif heightJerry < heightTom:\n    print(Jerry is shorter than Tom when we compare their heights)\nelse:\n    print(Jerry is taller than Tom when we compare their heights)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31090",
+            "is_code": true,
+            "content": "heightTom = 140\nheightJerry = 35\nheightSpike = 150\n\nif heightJerry < heightTom:\n    print(\"Jerry is shorter than Tom when we compare their heights\")\n\nprint(\"Jerry is taller than Tom when we compare their heights\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31091",
+            "is_code": true,
+            "content": "heightTom = 140\nheightJerry = 35\nheightSpike = 150\n\nif heightJerry < heightTom:\n    print(\"Jerry is shorter than Tom when we compare their heights\")\nelse:\n    print(\"Jerry is taller than Tom when we compare their heights\")"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Để in ra màn hình phải gọi hàm print(...) với chuỗi đặt trong ngoặc kép và giữ nguyên nhánh else: (loại C vì thiếu else: nên in cả hai dòng)."
+      },
+      {
+        "index": 10,
+        "question_id": "9400",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"The city we live in is Tokyo\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31092",
+            "is_code": true,
+            "content": "city = \"Tokyo\"\ncountry = \"Japan\"\ncontinent = \"Asia\"\n\nif city == \"Tokyo\":\n    print(\"The city we live in is Tokyo\")\n        else:\n            print(\"The city we live in is not Tokyo\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31093",
+            "is_code": true,
+            "content": "city = \"Tokyo\"\ncountry = \"Japan\"\ncontinent = \"Asia\"\n\nif city == \"Tokyo\":\n    print(\"The city we live in is Tokyo\")\nelse:\n    print(\"The city we live in is not Tokyo\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31094",
+            "is_code": true,
+            "content": "city = \"Tokyo\"\ncountry = \"Japan\"\ncontinent = \"Asia\"\n\nif city == \"Tokyo\":\n    print(\"The city we live in is Tokyo\")\nelse city != \"Tokyo\":\n    print(\"The city we live in is not Tokyo\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31095",
+            "is_code": true,
+            "content": "city = \"Tokyo\"\ncountry = \"Japan\"\ncontinent = \"Asia\"\n\nif:\n    print(\"The city we live in is Tokyo\")\nelse:\n    print(\"The city we live in is not Tokyo\")"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Từ khóa else: phải thẳng hàng với if, không có điều kiện đi kèm sau else, và if phải có biểu thức điều kiện (loại D)."
+      },
+      {
+        "index": 11,
+        "question_id": "9401",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"You have no tickets left for the concert\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31096",
+            "is_code": true,
+            "content": "ticketPrice = 50\nticketsBought = 2\nwallet = 100\n\nwallet = wallet - ticketPrice * ticketsBought\nif wallet == 0:\n    print(\"You have no tickets left for the concert\")\nelse:\n    print(\"You still have money left after buying tickets\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31097",
+            "is_code": true,
+            "content": "ticketPrice = 50\nticketsBought = 2\nwallet = 100\n\nwallet = wallet - ticketPrice x ticketsBought\nif wallet == 0:\n    print(\"You have no tickets left for the concert\")\nelse:\n    print(\"You still have money left after buying tickets\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31098",
+            "is_code": true,
+            "content": "ticketPrice = 50\nticketsBought = 2\nwallet = 100\n\nwallet = wallet - ticketPrice x ticketsBought\nif wallet = 0:\n    print(\"You have no tickets left for the concert\")\nelse:\n    print(\"You still have money left after buying tickets\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31099",
+            "is_code": true,
+            "content": "ticketPrice = 50\nticketsBought = 2\nwallet = 100\n\nwallet = wallet - ticketPrice * ticketsBought\nif wallet = 0:\n    print(\"You have no tickets left for the concert\")\nelse:\n    print(\"You still have money left after buying tickets\")"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Phép nhân dùng * (50 * 2 = 100, nên wallet = 100 - 100 = 0) và phép so sánh bằng trong if dùng == (if wallet == 0:)."
+      },
+      {
+        "index": 12,
+        "question_id": "9402",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"num2 is smaller than num3\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31100",
+            "is_code": true,
+            "content": "num1 = 15\nnum2 = 6\nnum3 = 32\n\nnum2 = num1 + num1\nif num2 > num3:\n    (\"num2 is smaller than num3\")\nelse:\n    (\"num2 is greater than or equal num3\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31101",
+            "is_code": true,
+            "content": "num1 = 15\nnum2 = 6\nnum3 = 32\n\nnum2 = num1 + num1\nif num2 > num3:\n    print(\"num2 is smaller than num3\")\nelse:\n    print(\"num2 is greater than or equal num3\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31102",
+            "is_code": true,
+            "content": "num1 = 15\nnum2 = 6\nnum3 = 32\n\nnum2 = num1 + num1\nif num2 < num3:\n    print(\"num2 is smaller than num3\")\nelse:\n    print(\"num2 is greater than or equal num3\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31103",
+            "is_code": true,
+            "content": "num1 = 15\nnum2 = 6\nnum3 = 32\n\nnum2 = num1 + num1\nif num2 < num3:\n    (\"num2 is smaller than num3\")\nelse:\n    (\"num2 is greater than or equal num3\")"
+          }
+        ],
+        "correct_answers": [
+          "C"
+        ],
+        "explanation": "Sau num2 = 15 + 15 = 30, ta có num2 (30) < num3 (32) là True nên chọn điều kiện num2 < num3 và dùng hàm print(...) đầy đủ."
+      },
+      {
+        "index": 13,
+        "question_id": "9403",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "It is a sunny day\nI will go to the park\nDon't forget your hat",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31104",
+            "is_code": true,
+            "content": "weather = \"sunny\"\n\nif weather == \"sunny\":\n    print(\"It is a sunny day\")\n\nif weather != \"rainy\":\n    print(\"I will go to the park\")\nelse:\n    print(\"I will stay at home\")\n\nprint(\"Don't forget your hat\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31105",
+            "is_code": true,
+            "content": "weather = \"sunny\"\n\nif weather != \"sunny\":\n    print(\"It is a sunny day\")\n\nif weather == \"rainy\":\n    print(\"I will go to the park\")\nelse:\n    print(\"I will stay at home\")\n\nprint(\"Don't forget your hat\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31106",
+            "is_code": true,
+            "content": "weather = \"sunny\"\n\nif weather != \"sunny\":\n    print(\"It is a sunny day\")\n\nif weather != \"rainy\":\n    print(\"I will go to the park\")\nelse:\n    print(\"I will stay at home\")\n\nprint(\"Don't forget your hat\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31107",
+            "is_code": true,
+            "content": "weather = \"sunny\"\n\nif weather == \"sunny\":\n    print(\"It is a sunny day\")\n\nif weather == \"rainy\":\n    print(\"I will go to the park\")\nelse:\n    print(\"I will stay at home\")\n\nprint(\"Don't forget your hat\")"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Với weather = \"sunny\": weather == \"sunny\" đúng (in dòng 1), weather != \"rainy\" đúng (in dòng 2), và lệnh print(\"Don't forget your hat\") ở ngoài if luôn chạy (dòng 3)."
+      },
+      {
+        "index": 14,
+        "question_id": "9404",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"Alice has more money than Bob\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31108",
+            "is_code": true,
+            "content": "aliceMoney = 777\nbobMoney = 700\ncarolMoney = 600\n\naliceMoney < bobMoney:\n    print(\"Bob has more money than Alice\")\nelse:\n    print(\"Alice has more money than Bob\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31109",
+            "is_code": true,
+            "content": "aliceMoney = 777\nbobMoney = 700\ncarolMoney = 600\n\nif aliceMoney > bobMoney:\n    print(\"Bob has more money than Alice\")\nelse:\n    print(\"Alice has more money than Bob\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31110",
+            "is_code": true,
+            "content": "aliceMoney = 777\nbobMoney = 700\ncarolMoney = 600\n\naliceMoney > bobMoney:\n    print(\"Bob has more money than Alice\")\nelse:\n    print(\"Alice has more money than Bob\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31111",
+            "is_code": true,
+            "content": "aliceMoney = 777\nbobMoney = 700\ncarolMoney = 600\n\nif aliceMoney < bobMoney:\n    print(\"Bob has more money than Alice\")\nelse:\n    print(\"Alice has more money than Bob\")"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Cấu trúc điều kiện phải có từ khóa if (loại A, C). Với aliceMoney = 777 và bobMoney = 700, điều kiện aliceMoney < bobMoney sai nên chạy nhánh else và in \"Alice has more money than Bob\"."
+      },
+      {
+        "index": 15,
+        "question_id": "9405",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs \"All tickets are sold out\"",
+        "code": null,
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31112",
+            "is_code": true,
+            "content": "ticketsSold = 250\nticketsAvailable = 250\nticketsTotal = 300\n\nif ticketsSold == ticketsAvailable\n    print(\"All tickets are sold out\")\nelse\n    print(\"Tickets are still available\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31113",
+            "is_code": true,
+            "content": "ticketsSold = 250\nticketsAvailable = 250\nticketsTotal = 300\n\nif ticketsSold == ticketsAvailable:\n    print(\"All tickets are sold out\")\nelse:\n    print(\"Tickets are still available\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31114",
+            "is_code": true,
+            "content": "ticketsSold = 250\nticketsAvailable = 250\nticketsTotal = 300\n\nif ticketsSold > ticketsAvailable\n    print(\"All tickets are sold out\")\nelse\n    print(\"Tickets are still available\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31115",
+            "is_code": true,
+            "content": "ticketsSold = 250\nticketsAvailable = 250\nticketsTotal = 300\n\nif ticketsSold > ticketsAvailable:\n    print(\"All tickets are sold out\")\nelse:\n    print(\"Tickets are still available\")"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Cả if và else đều phải kết thúc bằng dấu hai chấm (:), và ticketsSold == ticketsAvailable (250 == 250) là True."
+      },
+      {
+        "index": 16,
+        "question_id": "9406",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the result that will be output when this program is executed",
+        "code": "p = 10\nq = 10\nans = 0\n\nif p + q < 20:\n    ans = (p + q) * q\nelif p + q == 20:\n    ans = (p * q) - p\nelse:\n    ans = (p + q) - q\n\nprint(ans)",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31116",
+            "is_code": false,
+            "content": "200"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31117",
+            "is_code": false,
+            "content": "90"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31118",
+            "is_code": false,
+            "content": "10"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31119",
+            "is_code": false,
+            "content": "0"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Với p = 10, q = 10 thì p + q = 20. Nhánh if p + q < 20 sai, nhánh elif p + q == 20 đúng nên ans = (10 * 10) - 10 = 90."
+      },
+      {
+        "index": 17,
+        "question_id": "9407",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "The lamp is shining brightly\nAfter turning it off, the lamp is no longer shining",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31120",
+            "is_code": true,
+            "content": "lamp = True\nif lamp == True:\n    print(\"The lamp is shining brightly\")\n\nlamp = False\nif lamp == False:\n    print(\"After turning it off, the lamp is no longer shining\")"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31121",
+            "is_code": true,
+            "content": "lamp = True\nlamp == True:\n    print(\"The lamp is shining brightly\")\n\nlamp = False\nlamp == False:\n    print(\"After turning it off, the lamp is no longer shining\")"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31122",
+            "is_code": true,
+            "content": "lamp = True\nlamp = True:\n    print(\"The lamp is shining brightly\")\n\nlamp = False\nlamp = False:\n    print(\"After turning it off, the lamp is no longer shining\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31123",
+            "is_code": true,
+            "content": "lamp = True\nif lamp = True:\n    print(\"The lamp is shining brightly\")\n\nlamp = False\nif lamp = False:\n    print(\"After turning it off, the lamp is no longer shining\")"
+          }
+        ],
+        "correct_answers": [
+          "A"
+        ],
+        "explanation": "Câu lệnh điều kiện cần từ khóa if và toán tử so sánh == (if lamp == True: và if lamp == False:), không dùng phép gán = trong điều kiện."
+      },
+      {
+        "index": 18,
+        "question_id": "9408",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "The eraser\nThe pencil",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31124",
+            "is_code": true,
+            "content": "item = The eraser\nprint(item)\n\nitem = The pencil\nprint(item)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31125",
+            "is_code": true,
+            "content": "item  \"The eraser\"\nprint(item)\n\nitem \"The pencil\"\nprint(item)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31126",
+            "is_code": true,
+            "content": "item = \"The eraser\"\nprint(item)\n\nitem = \"The pencil\"\nprint(item)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31127",
+            "is_code": true,
+            "content": "item == \"The eraser\"\nprint(item)\n\nitem == \"The pencil\"\nprint(item)"
+          }
+        ],
+        "correct_answers": [
+          "C"
+        ],
+        "explanation": "Chuỗi phải nằm trong dấu ngoặc kép và phép gán dùng một dấu = (loại D dùng ==). Gán \"The eraser\" rồi in, sau đó gán \"The pencil\" rồi in."
+      },
+      {
+        "index": 19,
+        "question_id": "9409",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "Books added to your collection\n32",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31128",
+            "is_code": true,
+            "content": "books = 9\nnewBooks = 5\n\nif books < 11:\n    newBooks = books * 3 + newBooks\n    print(\"Books added to your collection\")\n\nprint(books)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31129",
+            "is_code": true,
+            "content": "books = 9\nnewBooks = 5\n\nif books < 11:\n    newBooks = books * 3 + books\n    print(\"Books added to your collection\")\n\nprint(newBooks)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31130",
+            "is_code": true,
+            "content": "books = 9\nnewBooks = 5\n\nif books < 11:\n    books = books * 3 + newBooks\n    print(\"Books added to your collection\")\n\nprint(newBooks)"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31131",
+            "is_code": true,
+            "content": "books = 9\nnewBooks = 5\n\nif books < 11:\n    books = books * 3 + newBooks\n    print(\"Books added to your collection\")\n\nprint(books)"
+          }
+        ],
+        "correct_answers": [
+          "D"
+        ],
+        "explanation": "Với books = 9 < 11: muốn đạt kết quả 32 thì cần cập nhật biến nào được in ra bằng books * 3 + newBooks = 9 * 3 + 5 = 32. Phương án D cập nhật books và gọi print(books) nên in ra 32 (trong khi C cập nhật books nhưng lại print(newBooks) = 5)."
+      },
+      {
+        "index": 20,
+        "question_id": "9410",
+        "input_type": "radio",
+        "question_type": "single_choice",
+        "prompt": "Select the program that outputs the following:",
+        "code": "Plenty of candies\n6",
+        "options": [
+          {
+            "label": "A",
+            "option_id": "answers-31132",
+            "is_code": true,
+            "content": "candies = 10\nfriends = 2\n\nif candies > 10:\n    candies = candies - friends * 2\n    print(\"Plenty of candies\")\nelse:\n    candies = candies + friends * 2\n    print(\"Not enough candies\")\n\nprint(candies)"
+          },
+          {
+            "label": "B",
+            "option_id": "answers-31133",
+            "is_code": true,
+            "content": "candies = 10\nfriends = 2\n\nif candies == 10:\n    candies = candies - friends * 2\n    print(\"Plenty of candies\")\nelse:\n    candies = candies + friends * 2\n    print(\"Not enough candies\")\n\nprint(candies)"
+          },
+          {
+            "label": "C",
+            "option_id": "answers-31134",
+            "is_code": true,
+            "content": "candies = 10\nfriends = 2\n\nprint(candies)\nif candies == 10:\n    candies = candies - friends * 2\n    print(\"Plenty of candies\")\nelse:\n    candies = candies + friends * 2\n    print(\"Not enough candies\")"
+          },
+          {
+            "label": "D",
+            "option_id": "answers-31135",
+            "is_code": true,
+            "content": "candies = 10\nfriends = 2\n\nprint(candies)\nif candies > 10:\n    candies = candies - friends * 2\n    print(\"Plenty of candies\")\nelse:\n    candies = candies + friends * 2\n    print(\"Not enough candies\")"
+          }
+        ],
+        "correct_answers": [
+          "B"
+        ],
+        "explanation": "Với candies = 10, friends = 2: điều kiện candies == 10 đúng nên candies = 10 - 2 * 2 = 6, in \"Plenty of candies\", rồi ra ngoài if mới in candies (6)."
+      }
+    ],
+    "short_title": "Đề L1-2"
+  }
+]

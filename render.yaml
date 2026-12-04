@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tofas-python-l1-exam
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: RECIPIENT_EMAILS
+        value: huy.nguyenquang@thedeweyschool.edu.vn,trungoetze@gmail.com
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        value: trungoetze@gmail.com
+      - key: SMTP_PASS
+        sync: false
