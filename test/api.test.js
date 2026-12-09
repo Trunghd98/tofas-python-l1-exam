@@ -276,3 +276,18 @@ test("AC-04: POST /api/submit validates studentName and examSlug, grades radio &
     assert.equal(exam2MinimalRes.body.result.durationText, "00:00");
   });
 });
+
+test("Vercel compatibility: server.js and api/index.js export Express app and vercel.json routes /api/*", () => {
+  const serverExport = require("../server");
+  const vercelHandler = require("../api/index.js");
+  assert.equal(typeof serverExport, "function", "server.js must export Express app directly");
+  assert.equal(typeof serverExport.createApp, "function", "server.js must preserve createApp()");
+  assert.equal(typeof vercelHandler, "function", "api/index.js must export Express app handler");
+
+  const vercelConfig = JSON.parse(readProjectFile("vercel.json"));
+  assert.ok(Array.isArray(vercelConfig.rewrites), "vercel.json must define rewrites");
+  assert.deepEqual(vercelConfig.rewrites[0], {
+    source: "/api/(.*)",
+    destination: "/api/index.js",
+  });
+});

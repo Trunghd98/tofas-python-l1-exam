@@ -1,9 +1,7 @@
-const fs = require("fs");
 const path = require("path");
 const express = require("express");
 
-const EXAMS_PATH = path.join(__dirname, "data", "exams.json");
-const EXAMS = JSON.parse(fs.readFileSync(EXAMS_PATH, "utf-8"));
+const EXAMS = require("./data/exams.json");
 
 function formatDuration(totalSeconds) {
   const safe = Math.max(0, Math.floor(Number(totalSeconds) || 0));
@@ -181,11 +179,13 @@ function createApp() {
   return app;
 }
 
-module.exports = { createApp };
+const app = createApp();
+app.createApp = createApp;
+
+module.exports = app;
 
 if (require.main === module) {
   const PORT = Number(process.env.PORT || 3000);
-  const app = createApp();
   app.listen(PORT, () => {
     console.log(`TOFAS Python L1 server running on port ${PORT}`);
   });

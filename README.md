@@ -36,3 +36,12 @@ npm test
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/health`
+
+---
+
+## Deploy trên Vercel
+
+Ứng dụng đã cấu hình sẵn để chạy trên Vercel với thư mục tĩnh `public/`, Serverless Function tại `api/index.js` (xuất từ `server.js`) và định tuyến `/api/*` trong `vercel.json`:
+
+- **Kết nối GitHub:** Khi đã nối repo `Trunghd98/tofas-python-l1-exam` với Vercel, mọi commit push lên nhánh `main` sẽ tự động build và cập nhật bản web mới.
+- **Triển khai thủ công qua CLI:** Chạy `vercel --prod` tại thư mục gốc dự án.
