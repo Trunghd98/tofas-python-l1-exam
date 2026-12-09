@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project_name": "TOFAS Python L1 Exam Web",
+  "project_type": "web-saas",
+  "workspace_path": "/Users/trunghd/Desktop/TCNF/crawl_data/tofas-render-app",
+  "iteration": 1,
+  "mode": "NEW_PROJECT",
+  "phase": "BUILD",
+  "status": "RUNNING",
+  "active_departments": [
+    "director-architect",
+    "ui-ux-designer",
+    "engineer",
+    "qa-security",
+    "devops-docs"
+  ],
+  "current_task_id": "T-02",
+  "conversation_id": "9e8ac01d-0047-417f-8783-07113ecb4cf3",
+  "lease": {
+    "holder_conversation_id": "9e8ac01d-0047-417f-8783-07113ecb4cf3",
+    "acquired_at": "2026-12-09T10:49:55Z",
+    "last_heartbeat_at": "2026-12-09T12:56:09Z",
+    "ttl_sec": 600
+  },
+  "pause": {
+    "reason": null,
+    "paused_at": null,
+    "retry_count": 0,
+    "backoff_minutes": 30,
+    "next_retry_at": null
+  },
+  "gates": {
+    "gate0_intake": {
+      "approved": true,
+      "approved_at": "2026-12-09T10:52:44Z"
+    },
+    "gate1_design": {
+      "approved": true,
+      "approved_at": "2026-12-09T12:47:51Z",
+      "selected_ui_option": "custom"
+    },
+    "gate2_release": {
+      "approved": false,
+      "approved_at": null
+    }
+  },
+  "phase_budget": {
+    "max_tool_calls_per_phase": 120,
+    "max_retries_per_task": 3,
+    "current_phase_tool_calls": 85
+  },
+  "activity": {
+    "active_agent": "engineer",
+    "active_step": "T-02 • Lần 1/3: Viết test & code",
+    "last_tool": "run_command",
+    "last_handoff": {
+      "id": "ho-1796820967204",
+      "from": "qa-security",
+      "to": "engineer",
+      "label": "Duyệt T-01, giao T-02 cho Engineer",
+      "at": "2026-12-09T12:56:07Z"
+    },
+    "updated_at": "2026-12-09T12:56:09Z"
+  },
+  "updated_at": "2026-12-09T12:56:09Z"
+}

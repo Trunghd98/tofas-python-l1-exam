@@ -6,10 +6,3 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
-    envVars:
-      - key: RECIPIENT_EMAILS
-        value: huy.nguyenquang@thedeweyschool.edu.vn,trungoetze@gmail.com
-      - key: SENDER_EMAIL
-        value: trungoetze@gmail.com
-      - key: BREVO_API_KEY
-        sync: false

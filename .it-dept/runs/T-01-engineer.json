@@ -1,0 +1,23 @@
+{
+  "task_id": "T-01",
+  "role": "engineer",
+  "status": "implemented",
+  "acceptance_criteria": ["AC-01", "AC-02", "AC-03", "AC-04"],
+  "files_changed": [
+    "server.js",
+    "package.json",
+    "render.yaml",
+    ".env.example",
+    "test/api.test.js",
+    ".it-dept/verify.sh"
+  ],
+  "tests_added": [
+    "test/api.test.js"
+  ],
+  "verification": {
+    "command": "/Users/trunghd/.gemini/config/plugins/it-department/scripts/verify-task.sh /Users/trunghd/Desktop/TCNF/crawl_data/tofas-render-app",
+    "exit_code": 0,
+    "summary": "4/4 tests in test/api.test.js passed (AC-01, AC-02, AC-03, AC-04), and node --check passed for server.js and public/app.js."
+  },
+  "summary": "Removed all email transport code (Brevo, Resend, Nodemailer/SMTP) from server.js, removed nodemailer and email copy from package.json, removed email env vars from render.yaml and .env.example, refactored server.js to export createApp() with conditional require.main === module listen, simplified GET /api/health and POST /api/submit per CONTRACT.md, added ATDD tests in test/api.test.js, and added executable .it-dept/verify.sh."
+}
