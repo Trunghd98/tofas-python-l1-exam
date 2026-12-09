@@ -5,7 +5,7 @@
   "workspace_path": "/Users/trunghd/Desktop/TCNF/crawl_data/tofas-render-app",
   "iteration": 1,
   "mode": "NEW_PROJECT",
-  "phase": "VERIFY",
+  "phase": "RELEASE",
   "status": "RUNNING",
   "active_departments": [
     "director-architect",
@@ -19,7 +19,7 @@
   "lease": {
     "holder_conversation_id": "9e8ac01d-0047-417f-8783-07113ecb4cf3",
     "acquired_at": "2026-12-09T10:49:55Z",
-    "last_heartbeat_at": "2026-12-09T13:01:34Z",
+    "last_heartbeat_at": "2026-12-09T13:06:47Z",
     "ttl_sec": 600
   },
   "pause": {
@@ -47,20 +47,20 @@
   "phase_budget": {
     "max_tool_calls_per_phase": 120,
     "max_retries_per_task": 3,
-    "current_phase_tool_calls": 2
+    "current_phase_tool_calls": 27
   },
   "activity": {
-    "active_agent": "qa-security",
-    "active_step": "Kiểm thử & Audit bảo mật",
+    "active_agent": "devops-docs",
+    "active_step": "Chuẩn bị CI/CD & Staging smoke test",
     "last_tool": "run_command",
     "last_handoff": {
-      "id": "ho-1796821292547",
-      "from": "director-architect",
-      "to": "qa-security",
-      "label": "Kiểm thử & Audit bảo mật",
-      "at": "2026-12-09T13:01:32Z"
+      "id": "ho-1796821454355",
+      "from": "qa-security",
+      "to": "devops-docs",
+      "label": "Chuẩn bị CI/CD & Staging smoke test",
+      "at": "2026-12-09T13:04:14Z"
     },
-    "updated_at": "2026-12-09T13:01:34Z"
+    "updated_at": "2026-12-09T13:06:47Z"
   },
-  "updated_at": "2026-12-09T13:01:34Z"
+  "updated_at": "2026-12-09T13:06:47Z"
 }
