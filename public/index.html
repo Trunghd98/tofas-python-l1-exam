@@ -22,7 +22,7 @@
             <div>
               <h1 id="course-title" class="site-title">Luyện thi TOFAS Python Level 1</h1>
               <p id="teacher-note" class="site-subtitle">
-                Kết quả sẽ được chấm trên máy chủ và gửi về email giáo viên (huy.nguyenquang@thedeweyschool.edu.vn) và quản lý (trungoetze@gmail.com).
+                Chấm điểm trực tiếp trên máy chủ và xem ngay đáp án kèm giải thích chi tiết sau khi nộp bài.
               </p>
             </div>
           </div>
@@ -46,7 +46,7 @@
           <div class="landing-right">
             <form id="start-form" class="student-card" novalidate>
               <h2>Thông tin học sinh</h2>
-              <p class="form-hint">Điền đầy đủ thông tin để giáo viên ghi nhận kết quả làm bài.</p>
+              <p class="form-hint">Nhập họ và tên của bạn để bắt đầu làm bài luyện tập.</p>
 
               <div class="field">
                 <label for="student-name">Họ và tên <span class="req">*</span></label>
@@ -57,28 +57,6 @@
                   autocomplete="name"
                   placeholder="Ví dụ: Nguyễn Minh Anh"
                   required
-                />
-              </div>
-
-              <div class="field">
-                <label for="student-class">Lớp hoặc mã học sinh <span class="req">*</span></label>
-                <input
-                  id="student-class"
-                  name="studentClass"
-                  type="text"
-                  placeholder="Ví dụ: 8A1 hoặc HS012"
-                  required
-                />
-              </div>
-
-              <div class="field">
-                <label for="student-email">Email học sinh (không bắt buộc)</label>
-                <input
-                  id="student-email"
-                  name="studentEmail"
-                  type="email"
-                  autocomplete="email"
-                  placeholder="hocsinh@example.com"
                 />
               </div>
 
@@ -188,6 +166,9 @@
               <p id="result-student-meta" class="result-subtitle"></p>
             </div>
             <div class="result-top-actions">
+              <button type="button" id="btn-copy-summary" class="btn btn-ghost btn-sm">
+                Sao chép tóm tắt
+              </button>
               <button type="button" id="btn-next-exam" class="btn btn-primary btn-sm">
                 Làm tiếp Đề L1-2
               </button>
@@ -215,21 +196,6 @@
             <div class="score-tile">
               <span class="score-label">Thời gian làm bài</span>
               <strong id="result-duration" class="score-number mono">00:00</strong>
-            </div>
-          </div>
-
-          <div id="email-status-banner" class="status-banner" role="status">
-            <div class="status-banner-body">
-              <strong id="email-status-title">Đang xử lý...</strong>
-              <p id="email-status-desc"></p>
-            </div>
-            <div class="status-banner-actions">
-              <button type="button" id="btn-retry-email" class="btn btn-secondary btn-sm" hidden>
-                Gửi lại
-              </button>
-              <button type="button" id="btn-copy-summary" class="btn btn-ghost btn-sm">
-                Sao chép tóm tắt
-              </button>
             </div>
           </div>
 

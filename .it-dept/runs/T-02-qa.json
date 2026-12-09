@@ -1,0 +1,61 @@
+{
+  "task_id": "T-02",
+  "approved": true,
+  "verify_exit_code": 0,
+  "blocking_issues": [],
+  "security_findings": [],
+  "e2e_steps": [
+    {
+      "step": 1,
+      "name": "Landing view & name-only form validation (AC-05, DESIGN.md)",
+      "url": "http://127.0.0.1:3000/",
+      "actions": [
+        "Clear localStorage and navigate to http://127.0.0.1:3000/",
+        "Verify GET /api/exams returns HTTP 200 and zero console/page errors",
+        "Inspect #start-form inputs and check #student-class / #student-email absence",
+        "Submit #start-form with whitespace-only #student-name ('   '), then enter 'Nguyễn Minh Anh' and click #btn-start-exam"
+      ],
+      "expected": [
+        "#view-landing visible; #teacher-note has server-grading copy with no email wording or addresses",
+        "#start-form contains exactly 1 input (#student-name); #student-class and #student-email do not exist",
+        "Empty/whitespace submit displays #form-error ('Vui lòng nhập Họ và tên trước khi bắt đầu.') and keeps #view-exam hidden",
+        "Desktop screenshot (1280x800) matches DESIGN.md: #f7f9fc --paper background, 48x48 #132238 .brand-badge 'Py', 2-col .landing-grid, #1d4ed8 CTA"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Active exam bar, radio/checkbox answers, flagging & draft v2 persistence (AC-06)",
+      "url": "http://127.0.0.1:3000/",
+      "actions": [
+        "Verify #active-student-info text after starting Đề L1-1",
+        "Select option A on Q1 (radio), jump to Q6 via #question-grid, verify #question-type-badge, select options A and D (checkbox), click #btn-flag",
+        "Inspect localStorage['tofas_python_l1_render_draft_v2'], reload page, and click #btn-resume-draft"
+      ],
+      "expected": [
+        "#active-student-info displays strictly 'Nguyễn Minh Anh' (no class/email/parentheses)",
+        "Q1 marks .is-answered; Q6 displays #question-type-badge and keeps both A and D selected; #btn-flag enters .is-flagged state",
+        "localStorage['tofas_python_l1_render_draft_v2'] stores student: { name: 'Nguyễn Minh Anh' } with no className or email",
+        "After reload, #draft-resume-box shows 'Nguyễn Minh Anh (2/20 câu, ...)' and #btn-resume-draft restores Q1 & Q6 selections"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Submit modal, server grading & result/review UI without email banner (AC-04, AC-06, AC-07)",
+      "url": "http://127.0.0.1:3000/",
+      "actions": [
+        "Click #btn-submit-top and inspect #modal-message",
+        "Click #btn-modal-confirm and intercept POST /api/submit",
+        "Inspect #view-result DOM, score tiles, #btn-copy-summary, and .filter-tab buttons ('all', 'correct', 'wrong')",
+        "Verify responsive layout at 390x844 mobile viewport"
+      ],
+      "expected": [
+        "#modal-message mentions server grading/unanswered count with zero mention of email",
+        "POST /api/submit request omits studentClass/studentEmail; 200 response omits emailStatus/studentClass/studentEmail",
+        "#email-status-banner and #btn-retry-email are absent; #btn-copy-summary is visible in .result-top-actions and copies name-only summary",
+        "#result-student-meta reads 'Học sinh: Nguyễn Minh Anh — Nộp lúc: ...'; score tiles show '2 / 20', '1.0 / 10', '10%'; filter tabs switch between 20, 2, and 18 review cards with Vietnamese .review-explanation",
+        "Desktop (1280x800) and mobile (390x844) screenshots show clean single-column collapse <=900px/<=560px with zero horizontal overflow and zero console errors"
+      ]
+    }
+  ],
+  "summary": "Independent QA & Security audit for T-02 passed with zero blocking or security issues. Verified public/index.html, public/app.js, public/styles.css, README.md, and test/frontend.test.js against PRD.md, CONTRACT.md, AC-TRACE.md, and DESIGN.md: landing form contains only #student-name, all email inputs/banners/retry buttons/copy/instructions are removed, localStorage uses tofas_python_l1_render_draft_v2 with student:{name} only, active bar/result header/copy-summary show studentName only, all dynamic HTML sinks use escapeHtml() or .textContent (no XSS), and DESIGN.md tokens/breakpoints are preserved cleanly (unused .status-banner rules removed). Objective checks: coordinator verify-task.sh passed 7/7 tests (exit 0); local sandbox run passed node --check on server.js & public/app.js and 3/3 frontend tests (AC-05..AC-07) plus AC-01, while AC-02..AC-04 hit sandbox EPERM on 127.0.0.1 loopback connect."
+}
