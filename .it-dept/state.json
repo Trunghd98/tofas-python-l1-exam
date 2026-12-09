@@ -5,8 +5,8 @@
   "workspace_path": "/Users/trunghd/Desktop/TCNF/crawl_data/tofas-render-app",
   "iteration": 1,
   "mode": "NEW_PROJECT",
-  "phase": "RELEASE",
-  "status": "RUNNING",
+  "phase": "HANDOVER",
+  "status": "DONE",
   "active_departments": [
     "director-architect",
     "ui-ux-designer",
@@ -19,7 +19,7 @@
   "lease": {
     "holder_conversation_id": "9e8ac01d-0047-417f-8783-07113ecb4cf3",
     "acquired_at": "2026-12-09T10:49:55Z",
-    "last_heartbeat_at": "2026-12-09T13:06:47Z",
+    "last_heartbeat_at": "2026-12-09T13:08:45Z",
     "ttl_sec": 600
   },
   "pause": {
@@ -40,27 +40,27 @@
       "selected_ui_option": "custom"
     },
     "gate2_release": {
-      "approved": false,
-      "approved_at": null
+      "approved": true,
+      "approved_at": "2026-12-09T13:08:36Z"
     }
   },
   "phase_budget": {
     "max_tool_calls_per_phase": 120,
     "max_retries_per_task": 3,
-    "current_phase_tool_calls": 27
+    "current_phase_tool_calls": 4
   },
   "activity": {
-    "active_agent": "devops-docs",
-    "active_step": "Chuẩn bị CI/CD & Staging smoke test",
+    "active_agent": "director-architect",
+    "active_step": "Hoàn tất bàn giao sản phẩm",
     "last_tool": "run_command",
     "last_handoff": {
-      "id": "ho-1796821454355",
-      "from": "qa-security",
-      "to": "devops-docs",
-      "label": "Chuẩn bị CI/CD & Staging smoke test",
-      "at": "2026-12-09T13:04:14Z"
+      "id": "ho-1796821717016",
+      "from": "devops-docs",
+      "to": "director-architect",
+      "label": "Hoàn tất bàn giao sản phẩm",
+      "at": "2026-12-09T13:08:37Z"
     },
-    "updated_at": "2026-12-09T13:06:47Z"
+    "updated_at": "2026-12-09T13:08:45Z"
   },
-  "updated_at": "2026-12-09T13:06:47Z"
+  "updated_at": "2026-12-09T13:08:45Z"
 }
