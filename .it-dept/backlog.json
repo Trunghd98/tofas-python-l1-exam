@@ -33,7 +33,7 @@
       "title": "Simplify student form to name-only and remove email UI",
       "owner": "engineer",
       "module": "frontend",
-      "status": "TODO",
+      "status": "DONE",
       "retries": 0,
       "depends_on": [
         "T-01"
@@ -51,7 +51,7 @@
         "test/frontend.test.js"
       ],
       "created_at": "2026-12-09T10:54:17Z",
-      "updated_at": "2026-12-09T10:54:17Z"
+      "updated_at": "2026-12-09T13:01:32Z"
     }
   ]
 }

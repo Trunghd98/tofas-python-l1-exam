@@ -1,21 +1,19 @@
 (function () {
   "use strict";
 
-  var DRAFT_KEY = "tofas_python_l1_render_draft_v1";
+  var DRAFT_KEY = "tofas_python_l1_render_draft_v2";
 
   var state = {
     exams: [],
     selectedExamSlug: "",
-    student: { name: "", className: "", email: "" },
+    student: { name: "" },
     activeExam: null,
     currentIndex: 0,
     answers: {},
     flagged: {},
     elapsedSeconds: 0,
     timerId: null,
-    lastSubmissionPayload: null,
     lastResult: null,
-    lastEmailStatus: null,
     activeFilter: "all",
     isSubmitting: false,
   };
@@ -30,8 +28,6 @@
     examSelector: document.getElementById("exam-selector"),
     startForm: document.getElementById("start-form"),
     studentName: document.getElementById("student-name"),
-    studentClass: document.getElementById("student-class"),
-    studentEmail: document.getElementById("student-email"),
     formError: document.getElementById("form-error"),
     draftResumeBox: document.getElementById("draft-resume-box"),
     draftResumeText: document.getElementById("draft-resume-text"),
@@ -69,10 +65,6 @@
     resultScore10: document.getElementById("result-score-10"),
     resultPercent: document.getElementById("result-percent"),
     resultDuration: document.getElementById("result-duration"),
-    emailStatusBanner: document.getElementById("email-status-banner"),
-    emailStatusTitle: document.getElementById("email-status-title"),
-    emailStatusDesc: document.getElementById("email-status-desc"),
-    btnRetryEmail: document.getElementById("btn-retry-email"),
     btnCopySummary: document.getElementById("btn-copy-summary"),
     filterTabs: Array.prototype.slice.call(document.querySelectorAll(".filter-tab")),
     reviewList: document.getElementById("review-list"),
@@ -290,7 +282,12 @@
   function startExam(exam, resumeData) {
     state.activeExam = exam;
     if (resumeData) {
-      state.student = resumeData.student || state.student;
+      state.student = {
+        name:
+          (resumeData.student && resumeData.student.name) ||
+          state.student.name ||
+          "",
+      };
       state.answers = resumeData.answers || {};
       state.flagged = resumeData.flagged || {};
       state.currentIndex = resumeData.currentIndex || 0;
@@ -303,8 +300,7 @@
     }
 
     el.activeExamTitle.textContent = exam.title;
-    el.activeStudentInfo.textContent =
-      state.student.name + " (" + state.student.className + ")";
+    el.activeStudentInfo.textContent = state.student.name;
     saveDraft();
     renderQuestion();
     renderNavigator();
@@ -460,7 +456,7 @@
         "). Bạn vẫn muốn nộp bài ngay bây giờ?";
     } else {
       el.modalMessage.textContent =
-        "Bạn đã trả lời đủ 20/20 câu. Xác nhận nộp bài để chấm điểm và gửi kết quả về email giáo viên?";
+        "Bạn đã trả lời đủ 20/20 câu. Xác nhận nộp bài để chấm điểm và xem giải thích chi tiết?";
     }
     el.submitModal.hidden = false;
   }
@@ -470,48 +466,10 @@
     el.submitModal.hidden = true;
   }
 
-  function setEmailBanner(status) {
-    var recipients = (status && status.recipients) || [];
-    var recipientListText = recipients.join(", ");
-
-    if (status && status.sent) {
-      el.emailStatusBanner.className = "status-banner is-success";
-      el.emailStatusTitle.textContent =
-        "Đã gửi kết quả về email giáo viên và quản lý";
-      el.emailStatusDesc.textContent =
-        "Địa chỉ nhận: " + recipientListText;
-      el.btnRetryEmail.hidden = true;
-    } else if (status && status.configured === false) {
-      el.emailStatusBanner.className = "status-banner is-warning";
-      el.emailStatusTitle.textContent =
-        "Máy chủ chưa cấu hình mật khẩu gửi email (SMTP_PASS)";
-      el.emailStatusDesc.textContent =
-        "Bài làm đã được chấm điểm chính xác. Khi quản trị viên thêm SMTP_PASS trên Render, kết quả sẽ tự động gửi tới " +
-        recipientListText +
-        ".";
-      el.btnRetryEmail.hidden = true;
-    } else {
-      el.emailStatusBanner.className = "status-banner is-error";
-      el.emailStatusTitle.textContent = "Chưa gửi được email tự động";
-      el.emailStatusDesc.textContent =
-        "Chi tiết: " +
-        ((status && status.message) || "Không thể kết nối máy chủ") +
-        (recipientListText ? " (Người nhận: " + recipientListText + ")" : "");
-      el.btnRetryEmail.hidden = false;
-    }
-  }
-
-  function submitToServer(payload, isRetry) {
+  function submitToServer(payload) {
     state.isSubmitting = true;
-    if (!isRetry) {
-      el.btnModalConfirm.disabled = true;
-      el.btnModalConfirm.textContent = "Đang chấm bài và gửi email...";
-    } else {
-      el.emailStatusBanner.className = "status-banner";
-      el.emailStatusTitle.textContent = "Đang gửi lại email...";
-      el.emailStatusDesc.textContent = "";
-      el.btnRetryEmail.hidden = true;
-    }
+    el.btnModalConfirm.disabled = true;
+    el.btnModalConfirm.textContent = "Đang chấm bài...";
 
     fetch("/api/submit", {
       method: "POST",
@@ -535,10 +493,7 @@
         clearDraft();
 
         state.lastResult = data.result;
-        state.lastEmailStatus = data.emailStatus;
-        if (!isRetry) {
-          state.activeFilter = "all";
-        }
+        state.activeFilter = "all";
         renderResult();
         switchView("result");
       })
@@ -546,18 +501,10 @@
         state.isSubmitting = false;
         el.btnModalConfirm.disabled = false;
         el.btnModalConfirm.textContent = "Xác nhận nộp bài";
-        if (isRetry) {
-          setEmailBanner({
-            sent: false,
-            configured: true,
-            message: err && err.message ? err.message : "Lỗi kết nối máy chủ",
-          });
-        } else {
-          el.modalMessage.textContent =
-            "Chưa thể nộp bài lên máy chủ (" +
-            (err && err.message ? err.message : "Lỗi mạng") +
-            "). Vui lòng thử bấm Xác nhận nộp bài lại.";
-        }
+        el.modalMessage.textContent =
+          "Chưa thể nộp bài lên máy chủ (" +
+          (err && err.message ? err.message : "Lỗi mạng") +
+          "). Vui lòng thử bấm Xác nhận nộp bài lại.";
       });
   }
 
@@ -565,14 +512,11 @@
     if (state.isSubmitting || !state.activeExam) return;
     var payload = {
       studentName: state.student.name,
-      studentClass: state.student.className,
-      studentEmail: state.student.email,
       examSlug: state.activeExam.slug,
       answers: state.answers,
       durationSeconds: state.elapsedSeconds,
     };
-    state.lastSubmissionPayload = payload;
-    submitToServer(payload, false);
+    submitToServer(payload);
   }
 
   function renderResult() {
@@ -581,18 +525,11 @@
 
     el.resultExamTitle.textContent = "Kết quả: " + res.examTitle;
     el.resultStudentMeta.textContent =
-      "Học sinh: " +
-      res.studentName +
-      " — Lớp: " +
-      res.studentClass +
-      " — Nộp lúc: " +
-      res.submittedAt;
+      "Học sinh: " + res.studentName + " — Nộp lúc: " + res.submittedAt;
     el.resultCorrectCount.textContent = res.score + " / " + res.totalQuestions;
     el.resultScore10.textContent = Number(res.score10).toFixed(1) + " / 10";
     el.resultPercent.textContent = res.percent + "%";
     el.resultDuration.textContent = res.durationText;
-
-    setEmailBanner(state.lastEmailStatus);
 
     var wrongCount = res.totalQuestions - res.score;
     el.filterTabs.forEach(function (tab) {
@@ -745,17 +682,15 @@
   el.startForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = el.studentName.value.trim();
-    var cls = el.studentClass.value.trim();
-    var email = el.studentEmail.value.trim();
 
-    if (!name || !cls) {
+    if (!name) {
       el.formError.textContent =
-        "Vui lòng nhập đầy đủ Họ và tên và Lớp / Mã học sinh trước khi bắt đầu.";
+        "Vui lòng nhập Họ và tên trước khi bắt đầu.";
       el.formError.hidden = false;
       return;
     }
     el.formError.hidden = true;
-    state.student = { name: name, className: cls, email: email };
+    state.student = { name: name };
     var exam = getExamBySlug(state.selectedExamSlug);
     if (exam) startExam(exam, null);
   });
@@ -767,8 +702,6 @@
     if (!exam) return;
     if (draft.student) {
       el.studentName.value = draft.student.name || "";
-      el.studentClass.value = draft.student.className || "";
-      el.studentEmail.value = draft.student.email || "";
     }
     startExam(exam, draft);
   });
@@ -825,18 +758,12 @@
     switchView("landing");
   });
 
-  el.btnRetryEmail.addEventListener("click", function () {
-    if (state.lastSubmissionPayload && !state.isSubmitting) {
-      submitToServer(state.lastSubmissionPayload, true);
-    }
-  });
-
   el.btnCopySummary.addEventListener("click", function () {
     var res = state.lastResult;
     if (!res) return;
     var lines = [
       "KẾT QUẢ TOFAS PYTHON LEVEL 1",
-      "Học sinh: " + res.studentName + " (" + res.studentClass + ")",
+      "Học sinh: " + res.studentName,
       "Đề thi: " + res.examTitle,
       "Điểm: " +
         res.score +

@@ -1,0 +1,16 @@
+{
+  "task_id": "T-02",
+  "status": "implemented",
+  "files_changed": [
+    "public/index.html",
+    "public/app.js",
+    "public/styles.css",
+    "README.md",
+    "test/frontend.test.js"
+  ],
+  "tests_added": [
+    "test/frontend.test.js"
+  ],
+  "verify_exit_code": 0,
+  "summary": "Implemented ATDD tests in test/frontend.test.js covering AC-05, AC-06, and AC-07; simplified public/index.html and public/app.js to a single required #student-name input, bumped localStorage draft key to tofas_python_l1_render_draft_v2 (storing only student.name), removed #email-status-banner and #btn-retry-email while retaining #btn-copy-summary in .result-top-actions, cleaned unused .status-banner rules in public/styles.css while preserving all locked design tokens, and updated README.md to remove all Brevo/Resend/SMTP instructions. Verification via verify-task.sh passed 7/7 tests (exit code 0)."
+}
